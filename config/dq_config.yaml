@@ -1,0 +1,326 @@
+
+version: 1
+
+# Database-level quality
+database_rules:
+
+  default_record:
+    enabled: true
+    check: record_exists
+    scope: all_tables
+    identifier:
+      column: id
+      value: -1
+    exclude:
+      - bl_3nf.ce_sales
+      - bl_3nf.ce_deliveries
+      - bl_dm.fct_sales_dd
+      - bl_dm.fct_deliveries_dd
+
+# Rules applied to all tables
+global_rules:
+
+  update_insert_dt:
+    enabled: true
+    check: column_comparison
+    columns:
+      left: ta_update_dt
+      operator: ">="
+      right: ta_insert_dt
+    exclude:
+      - sa_grocery_instore_sales
+      - sa_grocery_online_sales
+      - bl_dm.dim_time_dd
+
+  null_checks:
+    enabled: true
+    check: not_null
+    scope: all_columns
+    exclude:
+      - bl_3nf.ce_sales.profit
+      - bl_3nf.ce_sales.margin_pct
+      - bl_dm.fct_sales_dd.cost_ratio
+      - bl_dm.fct_sales_dd.profit
+      - bl_dm.fct_sales_dd.margin_pct
+
+  duplicate_checks:
+    enabled: true
+    check: unique
+    scope: primary_key
+    custom:
+      bl_dm.fact_deliveries_dd:
+        - delivery_surr_id
+      bl_dm.fact_sales_dd:
+        - sale_surr_id
+
+  source_triplet:
+    enabled: true
+    check: composite_unique
+    columns:
+      - source_system
+      - source_entity
+      - "*_src_id"
+    exclude:
+      - sa_grocery_instore_sales
+      - sa_grocery_online_sales
+
+  silver_products_scd:
+    enabled: true
+    table: bl_3nf.ce_products_scd
+    check: composite_unique
+    columns:
+      - product_id
+      - "*_src_id"
+      - source_system
+      - source_entity
+    condition:
+      column: is_active
+      operator: "="
+      value: "y"
+
+  golden_products_scd:
+    enabled: true
+    table: bl_dm.dim_products_scd
+    check: composite_unique
+    columns:
+      - product_surr_id
+      - "*_src_id"
+      - source_system
+      - source_entity
+    condition:
+      column: is_active
+      operator: "="
+      value: "y"
+
+table_rules:
+
+  defaults:
+    exclude_default_record: true
+
+  check_processed:
+    column: processed_flag
+    check: equals
+    value: 'y'
+    scope:
+      - sa_grocery_instore_sales.src_source2_offline
+      - sa_grocery_online_sales.src_source1_online
+
+  bl_3nf.ce_products_scd:
+
+    - column: is_active
+      check: allowed_values
+      values: ["Y", "N"]
+
+    - column: resistant
+      check: allowed_values
+      values: ["weak", "durable", "unknown"]
+
+    - column: is_allergic
+      check: allowed_values
+      values: ["true", "false", "unknown"]
+
+    - column: unit_price
+      check: greater_than
+      value: 0
+
+    - column: unit_cost
+      check: greater_than
+      value: 0
+
+    - column: end_dt
+      check: allowed_values
+      values: ['9999-12-31']
+      condition:
+        column: is_active
+        operator: "="
+        value: "y"
+
+    - column: end_dt
+      check: less_than
+      value: '9999-12-31'
+      condition:
+        column: is_active
+        operator: "="
+        value: "n"
+
+  bl_3nf.ce_customers:
+    - column: email
+      check: regex
+      pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+
+    - column: phone_number
+      check: regex
+      pattern: "^[0-9]{10,}$"
+
+  bl_3nf.ce_promotions:
+    - column: discount
+      check: range
+      min: 0
+      min_inclusive: false
+      max: 1
+      max_inclusive: true
+
+    - columns: [promotion_end_dt, promotion_start_dt]
+      check: column_comparison
+      operator: ">"
+
+    - column: channel
+      check: allowed_values
+      values: ["online", "offline", "both"]
+
+  bl_3nf.ce_suppliers:
+    - column: supplier_rating
+      check: greater_than
+      value: 0
+
+  bl_3nf.ce_sales:
+    - column: quantity
+      check: greater_than
+      value: 0
+    - column: cost_tot
+      check: greater_than
+      value: 0
+    - column: price_tot
+      check: greater_than
+      value: 0
+
+  bl_3nf.ce_warehouses:
+    - column: capacity
+      check: greater_than
+      value: 0
+    - column: operating_cost
+      check: greater_than
+      value: 0
+
+  bl_3nf.ce_cities:
+    - column: zipcode
+      check: regex
+      pattern: "^[0-9]+$"
+
+  bl_3nf.ce_deliveries:
+    - column: delivery_cost
+      check: greater_than
+      value: 0
+
+  bl_3nf.ce_employees:
+    - column: gender
+      check: allowed_values
+      values: ["f", "m"]
+
+  bl_dm.dim_products_scd:
+    - column: is_active
+      check: allowed_values
+      values: ["y", "n"]
+    - column: resistant
+      check: allowed_values
+      values: ["weak", "durable", "unknown"]
+    - column: is_allergic
+      check: allowed_values
+      values: ["true", "false", "unknown"]
+
+    - column: end_dt
+      check: allowed_values
+      values: [ '9999-12-31' ]
+      condition:
+        column: is_active
+        operator: "="
+        value: "y"
+
+    - column: end_dt
+      check: less_than
+      value: '9999-12-31'
+      condition:
+        column: is_active
+        operator: "="
+        value: "n"
+
+  bl_dm.dim_customers:
+    - column: email
+      check: regex
+      pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    - column: phone_number
+      check: regex
+      pattern: "^[0-9]{10,}$"
+
+  bl_dm.dim_promotions:
+    - column: discount
+      check: range
+      min: 0
+      min_inclusive: false
+      max: 1
+      max_inclusive: true
+    - columns: [promotion_end_dt, promotion_start_dt]
+      check: column_comparison
+      operator: ">"
+    - column: channel
+      check: allowed_values
+      values: ["online", "offline", "both"]
+
+  bl_dm.dim_suppliers:
+    - column: supplier_rating
+      check: greater_than
+      value: 0
+
+  bl_dm.fct_sales_dd:
+    - column: quantity
+      check: greater_than
+      value: 0
+    - column: cost_tot
+      check: greater_than
+      value: 0
+    - column: price_tot
+      check: greater_than
+      value: 0
+    - column: unit_price
+      check: greater_than
+      value: 0
+    - column: unit_cost
+      check: greater_than
+      value: 0
+
+    - column: discount
+      check: greater_than
+      value: 0
+      condition:
+        column: promotion_surr_id
+        operator: "!="
+        value: -1
+
+    - column: checkout_type
+      check: allowed_values
+      values: ["cashier", "self-checkout"]
+      condition:
+        column: sale_channel
+        operator: "="
+        value: "offline"
+
+    - column: payment_type
+      check: not_equal
+      values: 'n.a.'
+      condition:
+        column: sale_channel
+        operator: "="
+        value: "online"
+
+  bl_dm.dim_warehouses:
+    - column: capacity
+      check: greater_than
+      value: 0
+    - column: operating_cost
+      check: greater_than
+      value: 0
+
+  bl_dm.dim_cities:
+    - column: zipcode
+      check: regex
+      pattern: "^[0-9]+$"
+
+  bl_dm.fct_deliveries_dd:
+    - column: delivery_cost
+      check: greater_than
+      value: 0
+
+  bl_dm.dim_employees:
+    - column: gender
+      check: allowed_values
+      values: ["F", "M"]

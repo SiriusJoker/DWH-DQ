@@ -1,0 +1,2985 @@
+{
+    "bl_3nf": {
+        "ce_addresses": {
+            "columns": [
+                {
+                    "column": "address_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "address",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "city_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "address_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "address_id"
+            ]
+        },
+        "ce_campaigns": {
+            "columns": [
+                {
+                    "column": "campaign_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "campaign_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaign_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "campaign_id"
+            ]
+        },
+        "ce_cities": {
+            "columns": [
+                {
+                    "column": "city_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "city_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "zipcode",
+                    "type": "character varying",
+                    "max_length": 9
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "city_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "city_id"
+            ]
+        },
+        "ce_customers": {
+            "columns": [
+                {
+                    "column": "customer_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "customer_first_name",
+                    "type": "character varying",
+                    "max_length": 25
+                },
+                {
+                    "column": "customer_middle_initital",
+                    "type": "character varying",
+                    "max_length": 4
+                },
+                {
+                    "column": "customer_last_name",
+                    "type": "character varying",
+                    "max_length": 25
+                },
+                {
+                    "column": "email",
+                    "type": "character varying",
+                    "max_length": 100
+                },
+                {
+                    "column": "registration_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "first_sale_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "customer_phone_number",
+                    "type": "character varying",
+                    "max_length": 16
+                },
+                {
+                    "column": "customer_birth_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "customer_address_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "customer_id"
+            ]
+        },
+        "ce_deliveries": {
+            "columns": [
+                {
+                    "column": "delivery_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "delivery_address_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "delivery_cost",
+                    "type": "numeric",
+                    "precision": 11,
+                    "scale": 6
+                },
+                {
+                    "column": "delivery_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "delivery_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "delivery_id"
+            ]
+        },
+        "ce_employees": {
+            "columns": [
+                {
+                    "column": "employee_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "employee_first_name",
+                    "type": "character varying",
+                    "max_length": 25
+                },
+                {
+                    "column": "employee_middle_initial",
+                    "type": "character varying",
+                    "max_length": 4
+                },
+                {
+                    "column": "employee_last_name",
+                    "type": "character varying",
+                    "max_length": 25
+                },
+                {
+                    "column": "birth_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "gender",
+                    "type": "character varying",
+                    "max_length": 4
+                },
+                {
+                    "column": "hire_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "employee_skill_level",
+                    "type": "character varying",
+                    "max_length": 10
+                },
+                {
+                    "column": "store_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employee_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "employee_id"
+            ]
+        },
+        "ce_product_categories": {
+            "columns": [
+                {
+                    "column": "product_category_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "product_category_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "product_category_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "product_category_id"
+            ]
+        },
+        "ce_product_subcategories": {
+            "columns": [
+                {
+                    "column": "product_subcategory_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "product_subcategory_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "product_category_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "product_subcategory_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "product_subcategory_id"
+            ]
+        },
+        "ce_products_scd": {
+            "columns": [
+                {
+                    "column": "product_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "product_name",
+                    "type": "character varying",
+                    "max_length": 100
+                },
+                {
+                    "column": "product_code",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "unit_price",
+                    "type": "numeric",
+                    "precision": 11,
+                    "scale": 6
+                },
+                {
+                    "column": "class",
+                    "type": "character varying",
+                    "max_length": 10
+                },
+                {
+                    "column": "modify_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "resistant",
+                    "type": "character varying",
+                    "max_length": 7
+                },
+                {
+                    "column": "is_allergic",
+                    "type": "character varying",
+                    "max_length": 7
+                },
+                {
+                    "column": "vitality_days",
+                    "type": "numeric",
+                    "precision": 4,
+                    "scale": 1
+                },
+                {
+                    "column": "product_subcategory_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "unit_cost",
+                    "type": "numeric",
+                    "precision": 11,
+                    "scale": 6
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "product_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "end_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "is_active",
+                    "type": "character varying",
+                    "max_length": 4
+                }
+            ],
+            "primary_key": [
+                "product_id",
+                "start_dt"
+            ]
+        },
+        "ce_promotions": {
+            "columns": [
+                {
+                    "column": "promotion_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "promotion_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "channel",
+                    "type": "character varying",
+                    "max_length": 7
+                },
+                {
+                    "column": "promotion_start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "promotion_end_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "campaign_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "discount",
+                    "type": "numeric",
+                    "precision": 3,
+                    "scale": 2
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "promotion_id"
+            ]
+        },
+        "ce_sales": {
+            "columns": [
+                {
+                    "column": "sale_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "product_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "product_start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "customer_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "promotion_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "quantity",
+                    "type": "integer",
+                    "precision": 32,
+                    "scale": 0
+                },
+                {
+                    "column": "event_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "cost_tot",
+                    "type": "numeric",
+                    "precision": 13,
+                    "scale": 6
+                },
+                {
+                    "column": "price_tot",
+                    "type": "numeric",
+                    "precision": 13,
+                    "scale": 6
+                },
+                {
+                    "column": "profit",
+                    "type": "numeric",
+                    "precision": 13,
+                    "scale": 6
+                },
+                {
+                    "column": "margin_pct",
+                    "type": "numeric",
+                    "precision": 6,
+                    "scale": 4
+                },
+                {
+                    "column": "payment_type",
+                    "type": "character varying",
+                    "max_length": 10
+                },
+                {
+                    "column": "sales_person_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "checkout_type",
+                    "type": "character varying",
+                    "max_length": 20
+                },
+                {
+                    "column": "transaction_number",
+                    "type": "character varying",
+                    "max_length": 20
+                },
+                {
+                    "column": "delivery_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "sale_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "sale_id"
+            ]
+        },
+        "ce_stores": {
+            "columns": [
+                {
+                    "column": "store_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "city_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "store_code",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "store_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "store_id"
+            ]
+        },
+        "ce_suppliers": {
+            "columns": [
+                {
+                    "column": "supplier_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "supplier_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "supplier_rating",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "contract_start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplier_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "supplier_id"
+            ]
+        },
+        "ce_warehouses": {
+            "columns": [
+                {
+                    "column": "warehouse_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "warehouse_city_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "warehouse_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "capacity",
+                    "type": "numeric",
+                    "precision": 7,
+                    "scale": 2
+                },
+                {
+                    "column": "operating_cost",
+                    "type": "integer",
+                    "precision": 32,
+                    "scale": 0
+                },
+                {
+                    "column": "manager_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "warehouse_load_factor",
+                    "type": "numeric",
+                    "precision": 7,
+                    "scale": 6
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouse_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "warehouse_id"
+            ]
+        },
+        "suppliers_products": {
+            "columns": [
+                {
+                    "column": "product_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "supplier_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplier_product_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "product_id",
+                "start_dt",
+                "supplier_id"
+            ]
+        },
+        "warehouses_products": {
+            "columns": [
+                {
+                    "column": "product_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "warehouse_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouse_product_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "product_id",
+                "start_dt",
+                "warehouse_id"
+            ]
+        }
+    },
+    "bl_dm": {
+        "bridge_suppliers_products": {
+            "columns": [
+                {
+                    "column": "product_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "supplier_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplier_product_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "product_surr_id",
+                "supplier_surr_id"
+            ]
+        },
+        "bridge_warehouses_products": {
+            "columns": [
+                {
+                    "column": "product_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "warehouse_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouse_product_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "product_surr_id",
+                "warehouse_surr_id"
+            ]
+        },
+        "dim_addresses": {
+            "columns": [
+                {
+                    "column": "address_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "address",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "city_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "city_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "zipcode",
+                    "type": "character varying",
+                    "max_length": 9
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "address_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "address_surr_id"
+            ]
+        },
+        "dim_customers": {
+            "columns": [
+                {
+                    "column": "customer_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "customer_first_name",
+                    "type": "character varying",
+                    "max_length": 25
+                },
+                {
+                    "column": "customer_middle_initital",
+                    "type": "character varying",
+                    "max_length": 4
+                },
+                {
+                    "column": "customer_last_name",
+                    "type": "character varying",
+                    "max_length": 25
+                },
+                {
+                    "column": "email",
+                    "type": "character varying",
+                    "max_length": 100
+                },
+                {
+                    "column": "registration_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "first_sale_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "customer_phone_number",
+                    "type": "character varying",
+                    "max_length": 16
+                },
+                {
+                    "column": "customer_birth_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "customer_address_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "customer_address",
+                    "type": "character varying",
+                    "max_length": 100
+                },
+                {
+                    "column": "city_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "city_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "zipcode",
+                    "type": "character varying",
+                    "max_length": 9
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "customer_surr_id"
+            ]
+        },
+        "dim_employees": {
+            "columns": [
+                {
+                    "column": "employee_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "employee_first_name",
+                    "type": "character varying",
+                    "max_length": 25
+                },
+                {
+                    "column": "employee_middle_initial",
+                    "type": "character varying",
+                    "max_length": 4
+                },
+                {
+                    "column": "employee_last_name",
+                    "type": "character varying",
+                    "max_length": 25
+                },
+                {
+                    "column": "birth_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "gender",
+                    "type": "character varying",
+                    "max_length": 4
+                },
+                {
+                    "column": "hire_dt",
+                    "type": "date"
+                },
+                {
+                    "column": "employee_skill_level",
+                    "type": "character varying",
+                    "max_length": 10
+                },
+                {
+                    "column": "store_code",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employee_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "employee_surr_id"
+            ]
+        },
+        "dim_products_scd": {
+            "columns": [
+                {
+                    "column": "product_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "product_name",
+                    "type": "character varying",
+                    "max_length": 100
+                },
+                {
+                    "column": "product_code",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "class",
+                    "type": "character varying",
+                    "max_length": 10
+                },
+                {
+                    "column": "modify_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "resistant",
+                    "type": "character varying",
+                    "max_length": 7
+                },
+                {
+                    "column": "is_allergic",
+                    "type": "character varying",
+                    "max_length": 7
+                },
+                {
+                    "column": "vitality_days",
+                    "type": "numeric",
+                    "precision": 4,
+                    "scale": 1
+                },
+                {
+                    "column": "product_subcategory_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "product_subcategory_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "product_category_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "product_category_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "product_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "end_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "is_active",
+                    "type": "character varying",
+                    "max_length": 4
+                }
+            ],
+            "primary_key": [
+                "product_surr_id"
+            ]
+        },
+        "dim_promotions": {
+            "columns": [
+                {
+                    "column": "promotion_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "promotion_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "channel",
+                    "type": "character varying",
+                    "max_length": 7
+                },
+                {
+                    "column": "promotion_start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "promotion_end_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "discount",
+                    "type": "numeric",
+                    "precision": 3,
+                    "scale": 2
+                },
+                {
+                    "column": "campaign_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "campaign_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "promotion_surr_id"
+            ]
+        },
+        "dim_stores": {
+            "columns": [
+                {
+                    "column": "store_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "store_code",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "city_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "city_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "zipcode",
+                    "type": "character varying",
+                    "max_length": 9
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "store_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "store_surr_id"
+            ]
+        },
+        "dim_suppliers": {
+            "columns": [
+                {
+                    "column": "supplier_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "supplier_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "supplier_rating",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "contract_start_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplier_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "supplier_surr_id"
+            ]
+        },
+        "dim_time_dd": {
+            "columns": [
+                {
+                    "column": "time_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "full_date",
+                    "type": "date"
+                },
+                {
+                    "column": "day_number_of_month",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "month_number",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "month_name",
+                    "type": "character varying",
+                    "max_length": 15
+                },
+                {
+                    "column": "year",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "week_number_of_year",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "quarter_number",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "day_of_week",
+                    "type": "character varying",
+                    "max_length": 10
+                },
+                {
+                    "column": "fiscal_year",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "fiscal_quarter",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "fiscal_month",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                },
+                {
+                    "column": "fiscal_week",
+                    "type": "smallint",
+                    "precision": 16,
+                    "scale": 0
+                }
+            ],
+            "primary_key": [
+                "time_surr_id"
+            ]
+        },
+        "dim_warehouses": {
+            "columns": [
+                {
+                    "column": "warehouse_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "warehouse_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "capacity",
+                    "type": "numeric",
+                    "precision": 7,
+                    "scale": 2
+                },
+                {
+                    "column": "operating_cost",
+                    "type": "integer",
+                    "precision": 32,
+                    "scale": 0
+                },
+                {
+                    "column": "manager_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "warehouse_load_factor",
+                    "type": "numeric",
+                    "precision": 7,
+                    "scale": 6
+                },
+                {
+                    "column": "city_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "city_name",
+                    "type": "character varying",
+                    "max_length": 50
+                },
+                {
+                    "column": "zipcode",
+                    "type": "character varying",
+                    "max_length": 9
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouse_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": [
+                "warehouse_surr_id"
+            ]
+        },
+        "fact_deliveries_dd": {
+            "columns": [
+                {
+                    "column": "delivery_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "time_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "delivery_cost",
+                    "type": "numeric",
+                    "precision": 11,
+                    "scale": 6
+                },
+                {
+                    "column": "delivery_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "delivery_address_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "delivery_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": []
+        },
+        "fact_sales_dd": {
+            "columns": [
+                {
+                    "column": "sale_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "product_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "customer_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "promotion_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "quantity",
+                    "type": "integer",
+                    "precision": 32,
+                    "scale": 0
+                },
+                {
+                    "column": "event_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "time_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "unit_price",
+                    "type": "numeric",
+                    "precision": 11,
+                    "scale": 6
+                },
+                {
+                    "column": "unit_cost",
+                    "type": "numeric",
+                    "precision": 11,
+                    "scale": 6
+                },
+                {
+                    "column": "discount",
+                    "type": "numeric",
+                    "precision": 3,
+                    "scale": 2
+                },
+                {
+                    "column": "cost_tot",
+                    "type": "numeric",
+                    "precision": 13,
+                    "scale": 6
+                },
+                {
+                    "column": "price_tot",
+                    "type": "numeric",
+                    "precision": 13,
+                    "scale": 6
+                },
+                {
+                    "column": "cost_ratio",
+                    "type": "numeric",
+                    "precision": 7,
+                    "scale": 6
+                },
+                {
+                    "column": "profit",
+                    "type": "numeric",
+                    "precision": 13,
+                    "scale": 6
+                },
+                {
+                    "column": "margin_pct",
+                    "type": "numeric",
+                    "precision": 6,
+                    "scale": 4
+                },
+                {
+                    "column": "payment_type",
+                    "type": "character varying",
+                    "max_length": 10
+                },
+                {
+                    "column": "sales_person_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "store_surr_id",
+                    "type": "bigint",
+                    "precision": 64,
+                    "scale": 0
+                },
+                {
+                    "column": "checkout_type",
+                    "type": "character varying",
+                    "max_length": 20
+                },
+                {
+                    "column": "transaction_number",
+                    "type": "character varying",
+                    "max_length": 20
+                },
+                {
+                    "column": "sale_channel",
+                    "type": "character varying",
+                    "max_length": 20
+                },
+                {
+                    "column": "source_system",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "source_entity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "sale_src_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "ta_insert_dt",
+                    "type": "timestamp with time zone"
+                },
+                {
+                    "column": "ta_update_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": []
+        }
+    },
+    "sa_grocery_instore_sales": {
+        "ext_source2_offline": {
+            "columns": [
+                {
+                    "column": "salesid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "salespersonid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customerid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "productid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "quantity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "totalprice",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "salesdate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "transactionnumber",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "price",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotionid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "unitcost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "cost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "profit",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "marginpct",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotionname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "discount",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "channel",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "startdate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "enddate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaignid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaignname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "checkouttype",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employeeid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employeefirstname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employeemiddleinitial",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employeelastname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "birthdate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "gender",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "salescityid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "hiredate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employeeskilllevel",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "cityname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "storezipcode",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "storeid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customercityid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customeraddress",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customerfullname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customerbirthdate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customerphonenumber",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customercityname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customerzipcode",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "productname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "class",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "modifydate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "categoryname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "subcategoryname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "categoryid",
+                    "type": "character varying",
+                    "max_length": 1000
+                }
+            ],
+            "primary_key": []
+        },
+        "src_source2_offline": {
+            "columns": [
+                {
+                    "column": "sales_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "sales_person_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "product_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "quantity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "price_tot",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "sales_dt",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "transaction_number",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "unit_price",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "unit_cost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "cost_tot",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "profit",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "margin_pct",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "discount",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "channel",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_sop",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_eop",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaign_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaign_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "checkout_type",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employee_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employee_first_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employee_middle_initial",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employee_last_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "birth_date",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "gender",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "sales_city_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "hire_dt",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "employee_skill_level",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "city_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "store_zipcode",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "store_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_city_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_address",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_full_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_birth_dt",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_phonenumber",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_city_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_zipcode",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "product_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "class",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "modify_dt",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "category_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "subcategory_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "category_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "processed_flag",
+                    "type": "character varying",
+                    "max_length": 1
+                },
+                {
+                    "column": "processed_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": []
+        }
+    },
+    "sa_grocery_online_sales": {
+        "ext_source1_online": {
+            "columns": [
+                {
+                    "column": "salesid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customerid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "productid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "quantity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "totalprice",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "salesdate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "transactionnumber",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotionid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "unitcost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "cost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "profit",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "marginpct",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotionname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "discount",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "channel",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "startdate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "enddate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaignid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaignname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "deliverydate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "productname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "price",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "class",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "modifydate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "resistant",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "isallergic",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "vitalitydays",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "categoryname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "subcategoryname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "categoryid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplierid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouseid",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouseloadfactor",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "shippingcost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "paymenttype",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customerfirstname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customermiddleinitial",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customerlastname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "deliveryaddress",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "deliverycityname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "deliveryzipcode",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "email",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "firstsaledate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "registrationdate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "suppliername",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplierrating",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "contractstartdate",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehousecityname",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehousename",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "capacity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "operatingcost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "managername",
+                    "type": "character varying",
+                    "max_length": 1000
+                }
+            ],
+            "primary_key": []
+        },
+        "src_source1_online": {
+            "columns": [
+                {
+                    "column": "sales_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "product_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "quantity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "price_tot",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "sales_dt",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "transaction_number",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "unit_cost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "cost_tot",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "profit",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "margin_pct",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "discount",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "channel",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_sop",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "promotion_eop",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaign_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "campaign_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "delivery_date",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "product_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "unit_price",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "class",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "modify_date",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "resistant",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "is_allergic",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "vitality_days",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "category_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "subcategory_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "category_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplier_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouse_id",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouse_load_factor",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "shipping_cost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "payment_type",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_first_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_middle_initial",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "customer_last_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "delivery_address",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "delivery_city_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "delivery_zipcode",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "email",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "first_sale_dt",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "registration_dt",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplier_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "supplier_rating",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "contract_start_dt",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouse_city_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "warehouse_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "capacity",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "operating_cost",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "manager_name",
+                    "type": "character varying",
+                    "max_length": 1000
+                },
+                {
+                    "column": "processed_flag",
+                    "type": "character varying",
+                    "max_length": 1
+                },
+                {
+                    "column": "processed_dt",
+                    "type": "timestamp with time zone"
+                }
+            ],
+            "primary_key": []
+        }
+    }
+}
